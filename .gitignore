@@ -1,8 +1,7 @@
-# Archivos generados por Maven
 target/
-
-# Archivos compilados de Java
 *.class
-
-# Archivos de macOS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
