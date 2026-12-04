@@ -1,12 +1,18 @@
 package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+
 import static org.junit.jupiter.api.Assertions.*;
+
+import mx.taller.cuentas.exception.DatoInvalidoException;
 
 public class CuentaTest {
 
     @Test
+    @DisplayName("Ciclo 1: crear cuenta")
     void crearCuenta() {
         Cuenta cuenta = new Cuenta(
             "1000000000",
@@ -19,6 +25,32 @@ public class CuentaTest {
             () -> assertEquals("Rocio Juarez", cuenta.getTitular()),
             () -> assertEquals(new BigDecimal("1000.00"), cuenta.getSaldo()),
             () -> assertNull(cuenta.getId())
+        );
+    }
+
+    @Test
+    @DisplayName("Ciclo 2: titular vacio")
+    void titularVacio() {
+        assertThrows(
+            DatoInvalidoException.class,
+            () -> new Cuenta(
+                "1000000000",
+                "  ",
+                new BigDecimal("1000.00")
+            )
+        );
+    }
+
+    @Test
+    @DisplayName("Ciclo 2: titular nulo")
+    void titularNulo() {
+        assertThrows(
+            DatoInvalidoException.class,
+            () -> new Cuenta(
+                "1000000000",
+                null,
+                new BigDecimal("1000.00")
+            )
         );
     }
 }
