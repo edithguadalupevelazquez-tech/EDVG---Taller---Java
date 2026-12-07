@@ -65,4 +65,21 @@ void saldoInicialNegativo() {
         )
     );
 }
+@Test
+@DisplayName("Ciclo 4: abonar incrementa el saldo")
+void abonarIncrementaSaldo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.abonar(new BigDecimal("50.00"));
+
+    assertEquals(
+        new BigDecimal("150.00"),
+        cuenta.getSaldo()
+    );
+}
 }

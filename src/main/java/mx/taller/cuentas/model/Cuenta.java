@@ -31,4 +31,7 @@ public class Cuenta {
     public void setId(Long id) {
         this.id = id;
     }
+    public void abonar(BigDecimal monto) {
+        this.saldo = this.saldo.add(monto);
+    }
 }
