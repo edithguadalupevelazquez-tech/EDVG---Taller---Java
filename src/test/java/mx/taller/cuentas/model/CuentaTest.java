@@ -314,4 +314,39 @@ void actualizarTitular() {
         cuenta.getTitular()
     );
 }
+@Test
+@DisplayName("Ciclo 15 R1: actualizar titular vacio")
+void actualizarTitularVacio() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        DatoInvalidoException.class,
+        () -> cuenta.actualizarTitular("  ")
+    );
+
+    assertEquals("Rocio Juarez", cuenta.getTitular());
+}
+
+@Test
+@DisplayName("Ciclo 15 R1: actualizar titular nulo")
+void actualizarTitularNulo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        DatoInvalidoException.class,
+        () -> cuenta.actualizarTitular(null)
+    );
+
+    assertEquals("Rocio Juarez", cuenta.getTitular());
+}
 }
