@@ -123,4 +123,21 @@ void abonarNegativo() {
         cuenta.getSaldo()
     );
 }
+@Test
+@DisplayName("Ciclo 6: cargar disminuye el saldo")
+void cargarDisminuyeSaldo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.cargar(new BigDecimal("30.00"));
+
+    assertEquals(
+        new BigDecimal("70.00"),
+        cuenta.getSaldo()
+    );
+}
 }
