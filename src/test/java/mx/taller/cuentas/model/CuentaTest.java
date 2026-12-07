@@ -82,4 +82,45 @@ void abonarIncrementaSaldo() {
         cuenta.getSaldo()
     );
 }
+@Test
+@DisplayName("Ciclo 5: abonar cero no esta permitido")
+void abonarCero() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        MontoInvalidoException.class,
+        () -> cuenta.abonar(BigDecimal.ZERO)
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
+
+@Test
+@DisplayName("Ciclo 5: abonar monto negativo")
+void abonarNegativo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        MontoInvalidoException.class,
+        () -> cuenta.abonar(new BigDecimal("-50.00"))
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
 }
