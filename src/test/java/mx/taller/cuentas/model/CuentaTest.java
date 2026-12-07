@@ -297,4 +297,21 @@ void cargarCuentaBloqueada() {
         cuenta.getSaldo()
     );
 }
+@Test
+@DisplayName("Ciclo 14: actualizar titular")
+void actualizarTitular() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.actualizarTitular("Ana María López");
+
+    assertEquals(
+        "Ana María López",
+        cuenta.getTitular()
+    );
+}
 }

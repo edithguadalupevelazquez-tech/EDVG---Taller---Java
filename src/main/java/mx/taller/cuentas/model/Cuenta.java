@@ -68,4 +68,7 @@ public class Cuenta {
             throw new CuentaBloqueadaException("La cuenta esta bloqueada");
         }
     }
+  public void actualizarTitular(String titular) {
+    this.titular = titular;
+}
 }
