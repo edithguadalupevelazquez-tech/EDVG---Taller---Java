@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
+import mx.taller.cuentas.enums.EstatusCuenta;
 public class CuentaTest {
 
     @Test
@@ -199,6 +200,21 @@ void cargarSaldoInsuficiente() {
     assertEquals(
         new BigDecimal("100.00"),
         cuenta.getSaldo()
+    );
+}
+@Test
+@DisplayName("Ciclo 9: toda cuenta nueva nace activa")
+void cuentaNuevaActiva() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertEquals(
+        EstatusCuenta.ACTIVA,
+        cuenta.getEstatus()
     );
 }
 }
