@@ -1,13 +1,15 @@
 package mx.taller.cuentas.model;
 
-import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import java.math.BigDecimal;
 import lombok.Getter;
+
+import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
-import mx.taller.cuentas.util.MontoUtil;
-import mx.taller.cuentas.enums.EstatusCuenta;
+import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
+import mx.taller.cuentas.util.MontoUtil;
+
 @Getter
 public class Cuenta {
 
@@ -35,34 +37,35 @@ public class Cuenta {
     public void setId(Long id) {
         this.id = id;
     }
- public void abonar(BigDecimal monto) {
 
-    if (this.estatus == EstatusCuenta.BLOQUEADA) {
-        throw new CuentaBloqueadaException(
-            "La cuenta esta bloqueada"
-        );
+    public void abonar(BigDecimal monto) {
+        validarCuentaActiva();
+        MontoUtil.validarPositivo(monto);
+        this.saldo = this.saldo.add(monto);
     }
 
-    MontoUtil.validarPositivo(monto);
-    this.saldo = this.saldo.add(monto);
-}
+    public void cargar(BigDecimal monto) {
+        validarCuentaActiva();
+        MontoUtil.validarPositivo(monto);
 
-public void cargar(BigDecimal monto) {
+        if (this.saldo.compareTo(monto) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente");
+        }
 
-    MontoUtil.validarPositivo(monto);
-
-    if (this.saldo.compareTo(monto) < 0) {
-        throw new SaldoInsuficienteException(
-            "Saldo insuficiente"
-        );
+        this.saldo = this.saldo.subtract(monto);
     }
 
-    this.saldo = this.saldo.subtract(monto);
-}
-public void bloquear() {
-    this.estatus = EstatusCuenta.BLOQUEADA;
-}
-public void desbloquear() {
-    this.estatus = EstatusCuenta.ACTIVA;
-}
+    public void bloquear() {
+        this.estatus = EstatusCuenta.BLOQUEADA;
+    }
+
+    public void desbloquear() {
+        this.estatus = EstatusCuenta.ACTIVA;
+    }
+
+    private void validarCuentaActiva() {
+        if (this.estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta esta bloqueada");
+        }
+    }
 }

@@ -275,4 +275,26 @@ void abonarCuentaBloqueada() {
         cuenta.getSaldo()
     );
 }
+@Test
+@DisplayName("Ciclo 13: cuenta bloqueada no acepta cargos")
+void cargarCuentaBloqueada() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.bloquear();
+
+    assertThrows(
+        CuentaBloqueadaException.class,
+        () -> cuenta.cargar(new BigDecimal("30.00"))
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
 }
