@@ -10,6 +10,7 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.enums.EstatusCuenta;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 public class CuentaTest {
 
     @Test
@@ -250,6 +251,28 @@ void desbloquearCuenta() {
     assertEquals(
         EstatusCuenta.ACTIVA,
         cuenta.getEstatus()
+    );
+}
+@Test
+@DisplayName("Ciclo 12: cuenta bloqueada no acepta abonos")
+void abonarCuentaBloqueada() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.bloquear();
+
+    assertThrows(
+        CuentaBloqueadaException.class,
+        () -> cuenta.abonar(new BigDecimal("50.00"))
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
     );
 }
 }

@@ -7,6 +7,7 @@ import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.util.MontoUtil;
 import mx.taller.cuentas.enums.EstatusCuenta;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 @Getter
 public class Cuenta {
 
@@ -34,7 +35,14 @@ public class Cuenta {
     public void setId(Long id) {
         this.id = id;
     }
-  public void abonar(BigDecimal monto) {
+ public void abonar(BigDecimal monto) {
+
+    if (this.estatus == EstatusCuenta.BLOQUEADA) {
+        throw new CuentaBloqueadaException(
+            "La cuenta esta bloqueada"
+        );
+    }
+
     MontoUtil.validarPositivo(monto);
     this.saldo = this.saldo.add(monto);
 }
