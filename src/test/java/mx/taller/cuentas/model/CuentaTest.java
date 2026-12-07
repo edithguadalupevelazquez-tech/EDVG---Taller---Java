@@ -140,4 +140,45 @@ void cargarDisminuyeSaldo() {
         cuenta.getSaldo()
     );
 }
+@Test
+@DisplayName("Ciclo 7: cargar cero no esta permitido")
+void cargarCero() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        MontoInvalidoException.class,
+        () -> cuenta.cargar(BigDecimal.ZERO)
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
+
+@Test
+@DisplayName("Ciclo 7: cargar monto negativo")
+void cargarNegativo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        MontoInvalidoException.class,
+        () -> cuenta.cargar(new BigDecimal("-30.00"))
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
 }
