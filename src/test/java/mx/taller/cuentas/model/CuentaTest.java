@@ -217,4 +217,21 @@ void cuentaNuevaActiva() {
         cuenta.getEstatus()
     );
 }
+@Test
+@DisplayName("Ciclo 10: bloquear cuenta")
+void bloquearCuenta() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.bloquear();
+
+    assertEquals(
+        EstatusCuenta.BLOQUEADA,
+        cuenta.getEstatus()
+    );
+}
 }
