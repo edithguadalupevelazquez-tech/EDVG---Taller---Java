@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
-
+import mx.taller.cuentas.util.MontoUtil;
 @Getter
 public class Cuenta {
 
@@ -31,24 +31,13 @@ public class Cuenta {
     public void setId(Long id) {
         this.id = id;
     }
-   public void abonar(BigDecimal monto) {
-
-    if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
-        throw new MontoInvalidoException(
-            "El monto debe ser mayor que cero"
-        );
-    }
-
+  public void abonar(BigDecimal monto) {
+    MontoUtil.validarPositivo(monto);
     this.saldo = this.saldo.add(monto);
 }
+
 public void cargar(BigDecimal monto) {
-
-    if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
-        throw new MontoInvalidoException(
-            "El monto debe ser mayor que cero"
-        );
-    }
-
+    MontoUtil.validarPositivo(monto);
     this.saldo = this.saldo.subtract(monto);
 }
 }
