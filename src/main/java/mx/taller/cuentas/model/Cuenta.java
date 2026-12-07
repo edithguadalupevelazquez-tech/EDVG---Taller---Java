@@ -54,4 +54,7 @@ public void cargar(BigDecimal monto) {
 public void bloquear() {
     this.estatus = EstatusCuenta.BLOQUEADA;
 }
+public void desbloquear() {
+    this.estatus = EstatusCuenta.ACTIVA;
+}
 }

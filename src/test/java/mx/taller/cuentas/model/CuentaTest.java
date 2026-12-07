@@ -234,4 +234,22 @@ void bloquearCuenta() {
         cuenta.getEstatus()
     );
 }
+@Test
+@DisplayName("Ciclo 11: desbloquear cuenta")
+void desbloquearCuenta() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.bloquear();
+    cuenta.desbloquear();
+
+    assertEquals(
+        EstatusCuenta.ACTIVA,
+        cuenta.getEstatus()
+    );
+}
 }
