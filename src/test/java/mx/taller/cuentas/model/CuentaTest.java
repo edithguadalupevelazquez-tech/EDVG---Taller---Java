@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
-
+import mx.taller.cuentas.exception.SaldoInsuficienteException;
 public class CuentaTest {
 
     @Test
@@ -174,6 +174,26 @@ void cargarNegativo() {
     assertThrows(
         MontoInvalidoException.class,
         () -> cuenta.cargar(new BigDecimal("-30.00"))
+    );
+
+    assertEquals(
+        new BigDecimal("100.00"),
+        cuenta.getSaldo()
+    );
+}
+@Test
+@DisplayName("Ciclo 8 R3: cargar con saldo insuficiente")
+void cargarSaldoInsuficiente() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Rocio Juarez",
+        new BigDecimal("100.00")
+    );
+
+    assertThrows(
+        SaldoInsuficienteException.class,
+        () -> cuenta.cargar(new BigDecimal("100.01"))
     );
 
     assertEquals(
