@@ -9,7 +9,7 @@ import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import org.mockito.Mock;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
-
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -92,5 +92,30 @@ void consultarCuentaInexistente() {
     );
 
     verify(cuentaRepository).findById(99L);
+}
+@Test
+@DisplayName("P4: listar cuentas")
+void listarCuentas() {
+
+    Cuenta cuenta1 = new Cuenta(
+        "1000000000",
+        "Ana López",
+        new BigDecimal("100.00")
+    );
+
+    Cuenta cuenta2 = new Cuenta(
+        "1000000001",
+        "Rocio Juarez",
+        new BigDecimal("200.00")
+    );
+
+    when(cuentaRepository.findAll())
+        .thenReturn(List.of(cuenta1, cuenta2));
+
+    List<Cuenta> resultado = cuentaService.listar();
+
+    assertEquals(2, resultado.size());
+
+    verify(cuentaRepository).findAll();
 }
 }
