@@ -56,8 +56,8 @@ public Cuenta actualizarTitular(Long id, String titular) {
     return cuentaRepository.save(cuenta);
 }
 
-    @Override
-    public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
-    }
+   @Override
+public void cerrar(Long id) {
+    consultar(id);
+}
 }

@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 
 import mx.taller.cuentas.model.Cuenta;
@@ -162,5 +163,20 @@ void actualizarTitularCuentaExistente() {
     assertEquals("Ana María López", resultado.getTitular());
 
     verify(cuentaRepository).save(cuenta);
+}
+@Test
+@DisplayName("P7 R5: cerrar una cuenta inexistente")
+void cerrarCuentaInexistente() {
+
+    when(cuentaRepository.findById(99L))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        CuentaNoEncontradaException.class,
+        () -> cuentaService.cerrar(99L)
+    );
+
+    verify(cuentaRepository, never())
+        .deleteById(anyLong());
 }
 }
