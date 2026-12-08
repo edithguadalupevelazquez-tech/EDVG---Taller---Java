@@ -221,4 +221,29 @@ void cerrarCuentaConSaldo() {
     verify(cuentaRepository, never())
         .deleteById(anyLong());
 }
+@Test
+@DisplayName("P10: falla del repositorio al cerrar cuenta")
+void cerrarCuentaFallaRepositorio() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Ana López",
+        new BigDecimal("0.00")
+    );
+
+    cuenta.setId(1L);
+
+    when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+    doThrow(new IllegalStateException("Error del repositorio"))
+        .when(cuentaRepository).deleteById(1L);
+
+    assertThrows(
+        IllegalStateException.class,
+        () -> cuentaService.cerrar(1L)
+    );
+
+    verify(cuentaRepository).deleteById(1L);
+}
 }
