@@ -1,7 +1,7 @@
 package mx.taller.cuentas.service.impl;
 
 import java.math.BigDecimal;
-
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import mx.taller.cuentas.model.Cuenta;
@@ -57,4 +58,25 @@ class CuentaServiceImplTest {
         verify(numeroCuentaService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
     }
+    @Test
+@DisplayName("P2: consultar una cuenta existente")
+void consultarCuentaExistente() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Ana López",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.setId(1L);
+
+    when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+    Cuenta resultado = cuentaService.consultar(1L);
+
+    assertSame(cuenta, resultado);
+
+    verify(cuentaRepository).findById(1L);
+}
 }
