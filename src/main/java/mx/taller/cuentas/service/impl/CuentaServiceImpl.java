@@ -2,7 +2,7 @@ package mx.taller.cuentas.service.impl;
 
 import java.math.BigDecimal;
 import java.util.List;
-
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import org.springframework.stereotype.Service;
 
 import mx.taller.cuentas.model.Cuenta;
@@ -34,9 +34,12 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.save(cuenta);
     }
 
-    @Override
+  @Override
 public Cuenta consultar(Long id) {
-    return cuentaRepository.findById(id).get();
+    return cuentaRepository.findById(id)
+        .orElseThrow(() -> new CuentaNoEncontradaException(
+            "Cuenta no encontrada: " + id
+        ));
 }
 
     @Override

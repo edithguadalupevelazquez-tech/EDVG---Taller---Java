@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
-
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import org.mockito.Mock;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -78,5 +78,19 @@ void consultarCuentaExistente() {
     assertSame(cuenta, resultado);
 
     verify(cuentaRepository).findById(1L);
+}
+@Test
+@DisplayName("P3: consultar una cuenta inexistente")
+void consultarCuentaInexistente() {
+
+    when(cuentaRepository.findById(99L))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        CuentaNoEncontradaException.class,
+        () -> cuentaService.consultar(99L)
+    );
+
+    verify(cuentaRepository).findById(99L);
 }
 }
