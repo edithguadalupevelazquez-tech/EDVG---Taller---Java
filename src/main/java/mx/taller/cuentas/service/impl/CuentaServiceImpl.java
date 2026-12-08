@@ -47,9 +47,13 @@ public List<Cuenta> listar() {
     return cuentaRepository.findAll();
 }
 
-   @Override
+@Override
 public Cuenta actualizarTitular(Long id, String titular) {
-    return consultar(id);
+    Cuenta cuenta = consultar(id);
+
+    cuenta.actualizarTitular(titular);
+
+    return cuentaRepository.save(cuenta);
 }
 
     @Override
