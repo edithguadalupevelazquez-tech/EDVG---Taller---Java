@@ -56,8 +56,10 @@ public Cuenta actualizarTitular(Long id, String titular) {
     return cuentaRepository.save(cuenta);
 }
 
-   @Override
+@Override
 public void cerrar(Long id) {
     consultar(id);
+
+    cuentaRepository.deleteById(id);
 }
 }
