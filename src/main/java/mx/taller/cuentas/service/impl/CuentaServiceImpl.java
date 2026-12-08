@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import org.springframework.stereotype.Service;
-
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
@@ -58,7 +58,14 @@ public Cuenta actualizarTitular(Long id, String titular) {
 
 @Override
 public void cerrar(Long id) {
-    consultar(id);
+
+    Cuenta cuenta = consultar(id);
+
+    if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) != 0) {
+        throw new CuentaConSaldoException(
+            "No se puede cerrar una cuenta con saldo"
+        );
+    }
 
     cuentaRepository.deleteById(id);
 }
