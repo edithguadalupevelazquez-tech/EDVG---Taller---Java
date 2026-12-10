@@ -1,23 +1,45 @@
 package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
-import lombok.Getter;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import mx.taller.cuentas.enums.EstatusCuenta;
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
-import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.util.MontoUtil;
 
+@NoArgsConstructor(access=lombok.AccessLevel.PROTECTED)
+@Entity
 @Getter
+@Table(name = "cuentas")
 public class Cuenta {
-
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name="numero",unique=true)
     private String numero;
+
+    @Column(name="titular",length=100)
     private String titular;
+
+    @Column(name="saldo", precision=15, scale=2)
     private BigDecimal saldo;
-    private EstatusCuenta estatus = EstatusCuenta.ACTIVA;
+
+    @Column(name="estatus")
+@Enumerated(EnumType.STRING)
+private EstatusCuenta estatus = EstatusCuenta.ACTIVA;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
 
