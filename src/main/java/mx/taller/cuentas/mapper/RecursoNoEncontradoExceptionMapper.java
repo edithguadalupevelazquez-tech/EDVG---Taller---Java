@@ -4,14 +4,15 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
 import mx.taller.cuentas.dto.ErrorDto;
-import mx.taller.cuentas.exception.CuentaNoEncontradaException;
+import mx.taller.cuentas.exception.RecursoNoEncontradoException;
 
 @Provider
 public class RecursoNoEncontradoExceptionMapper
-        implements ExceptionMapper<CuentaNoEncontradaException> {
+        implements ExceptionMapper<RecursoNoEncontradoException> {
 
     @Override
-    public Response toResponse(CuentaNoEncontradaException exception) {
+    public Response toResponse(
+            RecursoNoEncontradoException exception) {
 
         ErrorDto errorDto = new ErrorDto(
             "NO_ENCONTRADO",
