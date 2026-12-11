@@ -53,15 +53,39 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public List<Cliente> listar() {
-        return null;
+        return repository.findAll();
     }
 
     @Override
     public Cliente actualizar(Long id, String nombre, String correo) {
-        return null;
+
+        Cliente cliente = buscarPorId(id);
+
+        if (correo == null || !correo.contains("@")) {
+            throw new DatoInvalidoException(
+                "El correo debe contener @"
+            );
+        }
+
+        if (!correo.equals(cliente.getCorreo())
+                && repository.findByCorreo(correo).isPresent()) {
+
+            throw new ReglaNegocioException(
+                "El correo ya existe"
+            );
+        }
+
+        cliente.setNombre(nombre);
+        cliente.setCorreo(correo);
+
+        return repository.save(cliente);
     }
 
     @Override
     public void eliminar(Long id) {
+
+        Cliente cliente = buscarPorId(id);
+
+        repository.delete(cliente);
     }
 }
