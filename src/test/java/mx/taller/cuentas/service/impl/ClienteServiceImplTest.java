@@ -18,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas.exception.ClienteNoEncontradoException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.ReglaNegocioException;
 import mx.taller.cuentas.model.Cliente;
 import mx.taller.cuentas.repository.ClienteRepository;
 
@@ -143,5 +144,22 @@ void debeEliminarCliente() {
     servicio.eliminar(1L);
 
     verify(repository).delete(cliente);
+}
+@Test
+void debeRechazarCorreoDuplicado() {
+
+    Cliente existente = new Cliente(
+        "Ana López", "ana@example.com"
+    );
+
+    when(repository.findByCorreo("ana@example.com"))
+        .thenReturn(Optional.of(existente));
+
+    assertThrows(
+        ReglaNegocioException.class,
+        () -> servicio.crear("María Pérez", "ana@example.com")
+    );
+
+    verify(repository, never()).save(any(Cliente.class));
 }
 }
