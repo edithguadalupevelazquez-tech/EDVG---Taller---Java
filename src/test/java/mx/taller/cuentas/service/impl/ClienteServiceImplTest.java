@@ -91,4 +91,57 @@ class ClienteServiceImplTest {
             () -> servicio.buscarPorId(99L)
         );
     }
+    @Test
+void debeListarClientes() {
+
+    Cliente cliente = new Cliente(
+        "Ana López", "ana@example.com"
+    );
+
+    when(repository.findAll())
+        .thenReturn(java.util.List.of(cliente));
+
+    var resultado = servicio.listar();
+
+    assertNotNull(resultado);
+    assertEquals(1, resultado.size());
+    assertEquals("Ana López", resultado.get(0).getNombre());
+}
+
+@Test
+void debeActualizarCliente() {
+
+    Cliente cliente = new Cliente(
+        "Ana López", "ana@example.com"
+    );
+
+    when(repository.findById(1L))
+        .thenReturn(Optional.of(cliente));
+
+    when(repository.save(any(Cliente.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+
+    Cliente resultado = servicio.actualizar(
+        1L, "Ana Díaz", "ana@example.com"
+    );
+
+    assertNotNull(resultado);
+    assertEquals("Ana Díaz", resultado.getNombre());
+    verify(repository).save(cliente);
+}
+
+@Test
+void debeEliminarCliente() {
+
+    Cliente cliente = new Cliente(
+        "Ana López", "ana@example.com"
+    );
+
+    when(repository.findById(1L))
+        .thenReturn(Optional.of(cliente));
+
+    servicio.eliminar(1L);
+
+    verify(repository).delete(cliente);
+}
 }
