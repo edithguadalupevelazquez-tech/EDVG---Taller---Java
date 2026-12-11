@@ -4,6 +4,9 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas.exception.ClienteNoEncontradoException;
+import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.ReglaNegocioException;
 import mx.taller.cuentas.model.Cliente;
 import mx.taller.cuentas.repository.ClienteRepository;
 import mx.taller.cuentas.service.ClienteService;
@@ -19,12 +22,33 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public Cliente crear(String nombre, String correo) {
-        return null;
+
+        if (correo == null || !correo.contains("@")) {
+            throw new DatoInvalidoException(
+                "El correo debe contener @"
+            );
+        }
+
+        if (repository.findByCorreo(correo).isPresent()) {
+            throw new ReglaNegocioException(
+                "El correo ya existe"
+            );
+        }
+
+        Cliente cliente = new Cliente(nombre, correo);
+
+        return repository.save(cliente);
     }
 
     @Override
     public Cliente buscarPorId(Long id) {
-        return null;
+
+        return repository.findById(id)
+            .orElseThrow(() ->
+                new ClienteNoEncontradoException(
+                    "Cliente no encontrado: " + id
+                )
+            );
     }
 
     @Override
